@@ -6,11 +6,15 @@
 #
 certifi==2023.7.22
     # via requests
+cffi==2.1.1
+    # via cryptography
 charset-normalizer==2.1.1
     # via requests
+cryptography==50.0.2
+    # via ubi-reader
 execnet==2.1.1
     # via pytest-xdist
-filelock==3.14.0
+filelock==4.3.2
     # via -r requirements_py3.in
 flaky==3.8.1
     # via -r requirements_py3.in
@@ -20,37 +24,43 @@ iniconfig==2.0.0
     # via pytest
 jinja2==3.1.4
     # via pytest-html
-lzallright==0.2.3
+lzallright==0.2.6
     # via ubi-reader
 markupsafe==2.1.3
     # via jinja2
-packaging==23.1
+packaging==26.4
     # via pytest
-pluggy==1.5.0
+pluggy==1.7.0
     # via pytest
-pytest==8.2.1
+pycparser==3.12
+    # via cffi
+pygments==2.21.0
+    # via pytest
+pytest==9.2.0
     # via
     #   -r requirements_py3.in
     #   pytest-html
     #   pytest-metadata
     #   pytest-xdist
-pytest-html==4.1.1
+pytest-html==4.2.0
     # via -r requirements_py3.in
 pytest-metadata==3.1.1
     # via
     #   -r requirements_py3.in
     #   pytest-html
-pytest-xdist==3.6.1
+pytest-xdist==3.8.0
     # via -r requirements_py3.in
 python-lzo==1.15
     # via -r requirements_py3.in
-pyyaml==6.0.2
+pyyaml==6.0.4
     # via -r requirements_py3.in
-redo==2.0.4
+redo==3.0.1
     # via -r requirements_py3.in
-requests==2.32.3
+requests==2.34.2
     # via -r requirements_py3.in
-ubi-reader==0.8.9
+ubi-reader==0.8.16
     # via -r requirements_py3.in
 urllib3==1.26.19
     # via requests
+zstandard==0.25.0
+    # via ubi-reader
