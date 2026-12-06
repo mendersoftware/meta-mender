@@ -1,4 +1,4 @@
-filelock==4.3.2
+filelock==4.3.3
 pytest==9.2.0
 pytest-html==4.2.0
 pytest-metadata==3.1.1
