@@ -61,6 +61,11 @@ def version_from_preferred_version(d):
         return "main-git%s" % srcpv
 PV = "${@version_from_preferred_version(d)}"
 
+# Without RELEASE the Makefile uses the Git tag, if HEAD is on one. Set it to
+# empty for branch builds, so that they are always "unsupported". BUILD_RELEASE
+# can't do this, since an empty value is not passed to make.
+EXTRA_OEMAKE += "${@'RELEASE=' if '-git' in d.getVar('PV') else ''}"
+
 SRC_URI = "git://github.com/mendersoftware/mender-client-subcomponents.git;protocol=https;branch=${GIT_BRANCH}"
 
 # DO NOT change the checksum here without make sure that ALL licenses (including
