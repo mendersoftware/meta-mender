@@ -89,6 +89,7 @@ def prepare_deployment_response(
     deployment_id="test-deployment",
     artifact_name="test-artifact",
     update_control_map=None,
+    artifact_uri=None,
 ):
     with tempfile.NamedTemporaryFile() as fd:
         update = {
@@ -106,16 +107,20 @@ def prepare_deployment_response(
         if update_control_map:
             update_control_map["id"] = deployment_id
             update["update_control_map"] = update_control_map
+        if artifact_uri:
+            update["artifact"]["source"]["uri"] = artifact_uri
 
         update_str = json.dumps(update)
         fd.write(update_str.encode())
         fd.flush()
 
-        put_no_sftp(
-            artifact_file,
-            connection,
-            remote=os.path.join("/data", os.path.basename(artifact_file)),
-        )
+        # An artifact with its own URI is not served by the mock server.
+        if not artifact_uri:
+            put_no_sftp(
+                artifact_file,
+                connection,
+                remote=os.path.join("/data", os.path.basename(artifact_file)),
+            )
         put_no_sftp(
             fd.name,
             connection,
@@ -123,12 +128,12 @@ def prepare_deployment_response(
         )
 
 
-def wait_for_finished_deployment(connection, ignore_error=False):
+def wait_for_finished_deployment(connection, ignore_error=False, timeout=5):
     # Wait for this file to vanish, since a deployment status report will
     # automatically remove it, which can cause race conditions if we remove it
     # and start a new deployment before this has had time to happen.
     connection.run(
-        f"""for i in $(seq 1 25)
+        f"""for i in $(seq 1 {timeout * 5})
 do
     test ! -e /data/mender-mock-server-deployment-header.json && exit 0
     sleep 0.2
