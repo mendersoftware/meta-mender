@@ -23,4 +23,4 @@ To resolve this issue:
      PACKAGECONFIG:remove:pn-mender = "version-inventory-script\"""")
 }
 
-ROOTFS_POSTPROCESS_COMMAND += "mender_warn_missing_version_inventory_script;"
+ROOTFS_POSTPROCESS_COMMAND += "mender_warn_missing_version_inventory_script"
