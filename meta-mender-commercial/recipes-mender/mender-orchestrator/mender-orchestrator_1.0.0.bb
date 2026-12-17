@@ -1,6 +1,6 @@
 require mender-orchestrator.inc
 
-LICENSE = "Mender-Yocto-Layer-License.md & Apache-2.0 & MIT & CC0-1.0 & BSL-1.0 & BSD-3-Clause"
+LICENSE = "Mender-Yocto-Layer-License.md AND Apache-2.0 AND MIT AND CC0-1.0 AND BSL-1.0 AND BSD-3-Clause"
 LICENSE_FLAGS = "commercial_mender-yocto-layer-license"
 LIC_FILES_CHKSUM = " \
     file://licenses/LICENSE;md5=425e73757010d92651a87c6338ebce7c \

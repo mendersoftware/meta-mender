@@ -35,5 +35,5 @@ LIC_FILES_CHKSUM = " \
     file://src/common/vendor/optional-lite/LICENSE.txt;md5=e4224ccaecb14d942c71d31bef20d78c \
     file://src/common/vendor/yaml-cpp/test/googletest-1.13.0/LICENSE;md5=cbbd27594afd089daa160d3a16dd515a \
 "
-LICENSE = "Apache-2.0 & BSL-1.0 & CC0-1.0 & MIT & Unlicense"
+LICENSE = "Apache-2.0 AND BSL-1.0 AND CC0-1.0 AND MIT AND Unlicense"
 

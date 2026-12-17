@@ -72,19 +72,19 @@ def mender_license(branch):
     if branch.startswith("1."):
         # Golang client
         return {
-            "license": "Apache-2.0 & BSD-2-Clause & BSD-3-Clause & ISC & MIT & OLDAP-2.8",
+            "license": "Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MIT AND OLDAP-2.8",
             "license_file": "file://src/github.com/mendersoftware/mender/LICENSE",
         }
     elif branch.startswith("2.") or branch.startswith("3."):
         # Golang client
         return {
-            "license": "Apache-2.0 & BSD-2-Clause & BSD-3-Clause & ISC & MIT & OLDAP-2.8",
+            "license": "Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MIT AND OLDAP-2.8",
             "license_file": "file://src/github.com/mendersoftware/mender/LICENSE",
         }
     else:
         # C++ client
         return {
-            "license": "Apache-2.0 & MIT & Unlicense",
+            "license": "Apache-2.0 AND MIT AND Unlicense",
             "license_file": "file://LICENSE",
         }
 LIC_FILES_CHKSUM = " \

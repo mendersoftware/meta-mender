@@ -4,7 +4,7 @@ inherit mender-closed-source-utils
 
 # DO NOT change the checksum here without making sure that ALL licenses (including
 # dependencies) are included in the LICENSE variable below.
-LICENSE = "Mender-Yocto-Layer-License.md & Apache-2.0"
+LICENSE = "Mender-Yocto-Layer-License.md AND Apache-2.0"
 LICENSE_FLAGS = "commercial_mender-yocto-layer-license"
 LIC_FILES_CHKSUM = " \
     file://licenses/LICENSE;md5=fd6f2f84e25bc8e0cee29484baf2f0e6 \

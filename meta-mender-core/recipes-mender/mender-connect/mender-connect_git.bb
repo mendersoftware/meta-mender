@@ -59,7 +59,7 @@ SRC_URI = "git://github.com/mendersoftware/mender-connect.git;protocol=https;des
 def mender_connect_license(branch):
     # Only one currently. If the sub licenses change we may introduce more.
     return {
-               "license": "Apache-2.0 & BSD-2-Clause & BSD-3-Clause & ISC & MIT",
+               "license": "Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MIT",
     }
 LIC_FILES_CHKSUM = " \
     file://src/github.com/mendersoftware/mender-connect/LICENSE;md5=a8c81350f12516cbb62844f937d81d11 \
