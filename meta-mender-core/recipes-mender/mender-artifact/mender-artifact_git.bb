@@ -48,7 +48,7 @@ LIC_FILES_CHKSUM = " \
     file://src/github.com/mendersoftware/mender-artifact/LICENSE;md5=a8c81350f12516cbb62844f937d81d11 \
 "
 
-LICENSE = "Apache-2.0 & BSD-2-Clause & BSD-3-Clause & ISC & MIT & MPL-2.0"
+LICENSE = "Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MIT AND MPL-2.0"
 
 # Disables the need for every dependency to be checked, for easier development.
 _MENDER_DISABLE_STRICT_LICENSE_CHECKING = "1"

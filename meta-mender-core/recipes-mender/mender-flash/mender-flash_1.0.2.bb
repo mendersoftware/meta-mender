@@ -24,7 +24,7 @@ SRCREV = "8eea8dcc55266d9a657f9d61dd7aa119aab675ac"
 # dependencies) are included in the LICENSE variable below. Note that for
 # releases, we must check the LIC_FILES_CHKSUM.sha256 file, not the LICENSE
 # file.
-LICENSE = "Apache-2.0 & CC0-1.0"
+LICENSE = "Apache-2.0 AND CC0-1.0"
 
 LIC_FILES_CHKSUM = " \
     file://LICENSE;md5=30b4554c64108561c0cb1c57e8a044f0 \

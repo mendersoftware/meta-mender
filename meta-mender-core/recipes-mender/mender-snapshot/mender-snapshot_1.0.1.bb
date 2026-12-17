@@ -24,7 +24,7 @@ SRCREV = "4bd932aa1f90cb01ad15fdb601a1e6f6dfdd9f49"
 # dependencies) are included in the LICENSE variable below. Note that for
 # releases, we must check the LIC_FILES_CHKSUM.sha256 file, not the LICENSE
 # file.
-LICENSE = "Apache-2.0 & BSD-2-Clause & BSD-3-Clause & MIT"
+LICENSE = "Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND MIT"
 
 LIC_FILES_CHKSUM = " \
     file://src/github.com/mendersoftware/mender-snapshot/LICENSE;md5=a8c81350f12516cbb62844f937d81d11 \

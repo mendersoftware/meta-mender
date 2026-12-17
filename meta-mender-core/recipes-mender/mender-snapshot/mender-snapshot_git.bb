@@ -58,7 +58,7 @@ SRC_URI = "git://${GO_IMPORT};protocol=https;destsuffix=${GO_SRCURI_DESTSUFFIX};
 def mender_snapshot_license(branch):
     # Only one currently. If the sub licenses change we may introduce more.
     return {
-               "license": "Apache-2.0 & BSD-2-Clause & BSD-3-Clause & MIT",
+               "license": "Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND MIT",
     }
 LIC_FILES_CHKSUM = "file://src/${GO_IMPORT}/LICENSE;md5=a8c81350f12516cbb62844f937d81d11"
 LICENSE = "${@mender_snapshot_license(d.getVar('MENDER_SNAPSHOT_BRANCH'))['license']}"
