@@ -1,3 +1,8 @@
+# Make sure the feature handling (MENDER_FEATURES, DISTROOVERRIDES,
+# mender_feature_is_enabled()) is always available, even if the layer-wide
+# INHERIT from layervars.conf is not applied.
+inherit mender-maybe-setup
+inherit mender-client-version-inventory-script-conflicts
 inherit mender-helpers
 
 # ------------------------------ CONFIGURATION ---------------------------------
@@ -303,7 +308,7 @@ python mender_vars_handler() {
     import re
     import json
 
-    path = d.getVar("LAYERDIR_MENDER")
+    path = d.getVar("LAYERDIR_meta-mender-core")
     path = os.path.join(path, "conf/mender-vars.json")
 
     if os.path.isfile(path):
