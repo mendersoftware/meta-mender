@@ -1,3 +1,5 @@
+LAYERDIR_MENDER ?= "${LAYERDIR_meta-mender-core}"
+
 def mender_feature_is_enabled(feature, if_true, if_false, d):
     return if_true if feature in mender_features_list(d) else if_false
 
