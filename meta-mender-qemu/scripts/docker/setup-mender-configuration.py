@@ -19,7 +19,7 @@ import os
 import stat
 import sys
 
-from ext4_manipulator import get, put, extract_ext4, insert_ext4
+from ext4_manipulator import get, put
 
 def main():
     parser = argparse.ArgumentParser()
@@ -40,13 +40,9 @@ def main():
         parser.print_help()
         return
 
-    # Extract ext4 image from img.
-    rootfs = "%s.ext4" % args.img
-    extract_ext4(img=args.img, rootfs=rootfs)
-
     get(local_path="mender.conf",
         remote_path="/etc/mender/mender.conf",
-        rootfs=rootfs)
+        img=args.img)
     with open("mender.conf") as fd:
         conf = json.load(fd)
         write_config = False
@@ -66,7 +62,7 @@ def main():
     if args.server_crt:
         put(local_path=args.server_crt,
             remote_path="/etc/mender/server.crt",
-            rootfs=rootfs)
+            img=args.img)
 
     if args.server_url:
         conf['ServerURL'] = args.server_url
@@ -78,7 +74,7 @@ def main():
             sys.exit(1)
         get(local_path="hosts",
             remote_path="/etc/hosts",
-            rootfs=rootfs)
+            img=args.img)
         with open("hosts", "a") as fd:
             fd.write("\n")
             fd.write("# Added by setup-mender-configuration.py\n")
@@ -86,7 +82,7 @@ def main():
             fd.write(f"{args.server_ip} {server_host}\n")
         put(local_path="hosts",
             remote_path="/etc/hosts",
-            rootfs=rootfs)
+            img=args.img)
         os.unlink("hosts")
 
     if args.verify_key:
@@ -95,7 +91,7 @@ def main():
             raise SystemExit("failed to load file: " + args.verify_key)
         put(local_path=args.verify_key,
             remote_path=key_img_location,
-            rootfs=rootfs)
+            img=args.img)
         conf['ArtifactVerifyKey'] = key_img_location
         write_config = True
 
@@ -110,7 +106,7 @@ EOF
         os.chmod("mender-inventory-docker-ip", stat.S_IRWXU|stat.S_IRGRP|stat.S_IXGRP|stat.S_IROTH|stat.S_IXOTH)
         put(local_path="mender-inventory-docker-ip",
             remote_path="/usr/share/mender/inventory/mender-inventory-docker-ip",
-            rootfs=rootfs)
+            img=args.img)
         os.unlink("mender-inventory-docker-ip")
 
     if write_config:
@@ -119,13 +115,13 @@ EOF
             fd.write("\n")
         put(local_path="mender.conf",
             remote_path="/etc/mender/mender.conf",
-            rootfs=rootfs)
+            img=args.img)
         os.unlink("mender.conf")
 
     if args.mender_gateway_conffile:
         put(local_path=args.mender_gateway_conffile,
             remote_path="/etc/mender/mender-gateway.conf",
-            rootfs=rootfs)
+            img=args.img)
 
     if args.log_dir:
         # Log files for the daemons cannot be specified in the config file, we
@@ -133,7 +129,7 @@ EOF
         for daemon in ("mender-updated", "mender-authd"):
             get(local_path=daemon + ".service.orig",
                 remote_path="/usr/lib/systemd/system/" + daemon + ".service",
-                rootfs=rootfs)
+                img=args.img)
             log_path = os.path.join(args.log_dir, daemon + ".log")
             with open(daemon + ".service.orig") as orig:
                 with open(daemon + ".service", "w") as new:
@@ -147,11 +143,7 @@ EOF
             # the ones under /usr/lib/systemd/system so we can keep those intact.
             put(local_path=daemon + ".service",
                 remote_path="/etc/systemd/system/" + daemon + ".service",
-                rootfs=rootfs)
-
-    # Put back ext4 image into img.
-    insert_ext4(img=args.img, rootfs=rootfs)
-    os.unlink(rootfs)
+                img=args.img)
 
 if __name__ == "__main__":
     main()
